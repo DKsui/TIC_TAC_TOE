@@ -409,11 +409,11 @@
     }
   }
 
-  function resetRound() {
+  function resetRound(nextRound = roundNumber + 1) {
     board = Array(9).fill(null);
     currentPlayer = 'X';
     isGameOver = false;
-    roundNumber++;
+    roundNumber = nextRound;
     playBeep(520, 'sine', 0.1);
     render();
   }
@@ -422,14 +422,13 @@
   if (btnRestart) {
     btnRestart.addEventListener('click', () => {
       scores = { X: 0, O: 0, tie: 0 };
-      roundNumber = 1;
-      resetRound();
+      resetRound(1);
     });
   }
 
   const btnNewRound = document.getElementById('btn-new-round');
   if (btnNewRound) {
-    btnNewRound.addEventListener('click', resetRound);
+    btnNewRound.addEventListener('click', () => resetRound());
   }
 
   render();

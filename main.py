@@ -10,10 +10,10 @@ def display_board(board):
 def get_player_move(board, player):
     
     while True:    
-        user_input = (input("Choose the number for your move {}.".format(player)))
-        if user_input.isdigit():
+        user_input = input("Choose the number for your move {}.".format(player)).strip()
+        if len(user_input) == 1 and "1" <= user_input <= "9":
             move = int(user_input)
-            if move in range(1, 10) and board[move] == " ":
+            if board[move] == " ":
                 return move 
         print("Invalid move, cell is occupied or not in 1-9. Try again!")
 
